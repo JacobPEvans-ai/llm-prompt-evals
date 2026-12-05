@@ -9,3 +9,6 @@ output/
 results/*.html
 results/*.json
 evals/repo-qa/.generated/
+
+# The prompt catalog checkout that the evals read.
+catalog/
