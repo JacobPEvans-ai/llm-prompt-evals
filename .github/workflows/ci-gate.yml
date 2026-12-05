@@ -90,3 +90,18 @@ jobs:
           fail-on-threshold: 85
         # LOCAL_FABRIC_BASE_URL and LOCAL_FABRIC_MODEL are read from the runner
         # environment; the llm-rubric grader is the local fabric too.
+
+  # Shared merge gate. Both jobs above can skip on a pull request, so this runs
+  # unless one of them failed or was cancelled. `actions: write` covers the
+  # shared workflow's watchdog job; a called workflow cannot exceed the
+  # caller's grant.
+  gate:
+    needs: [router, fabric]
+    if: ${{ github.event_name == 'pull_request' && !cancelled() && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: write
+    uses: JacobPEvans/.github/.github/workflows/_ci-gate.yml@v1
+    with:
+      profile: docs
