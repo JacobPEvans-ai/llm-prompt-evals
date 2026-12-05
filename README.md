@@ -20,7 +20,7 @@ everything else — the eval runner, Python, Node — comes from the dev shell.
 git clone git@github.com:dryvist/llm-prompt-evals.git
 cd llm-prompt-evals
 direnv allow                   # loads the dev shell: promptfoo, python, node
-git submodule update --init    # fetch the prompt catalog
+git clone https://github.com/jpe-ai-agents/ai-llm-prompts.git catalog
 ```
 
 The eval reads its provider keys from the environment; `.env.example` lists the
@@ -31,7 +31,7 @@ variable names.
 Evaluate a prompt in four steps.
 
 1. **Pick the prompt to test.** The prompts you use today live in `catalog/`
-   (read-only — it is a pinned copy of the canonical catalog). Say you want to try
+   (read-only — it is a checkout of the canonical catalog). Say you want to try
    a change to `catalog/auto-ai-agent/hermes.md`.
 
 2. **Write your candidate.** Copy that prompt into `variants/`, change the wording,

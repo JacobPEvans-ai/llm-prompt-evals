@@ -1,3 +1,0 @@
-[submodule "catalog"]
-	path = catalog
-	url = https://github.com/dryvist/ai-llm-prompts.git
