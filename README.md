@@ -3,7 +3,7 @@
 A test bench that answers one question about a change to an AI prompt:
 **better, worse, or neutral?** — before it ships.
 
-![CI](https://github.com/dryvist/llm-prompt-evals/actions/workflows/eval.yml/badge.svg)
+![CI](https://github.com/JacobPEvans-ai/llm-prompt-evals/actions/workflows/ci-gate.yml/badge.svg)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
 You give it two versions of a prompt — the one you use now and a candidate you
@@ -118,7 +118,7 @@ instruction-following, grounded Q&A, tool calls). Copy an entry, change the
 
 ## CI
 
-`.github/workflows/eval.yml` runs the eval on pull requests against the org
+`.github/workflows/ci-gate.yml` runs the eval on pull requests against the org
 router's medium role (local models first; the router decides any fallback) and,
 on demand, against a local model on the self-hosted runner. Fork pull requests
 never receive secrets.
