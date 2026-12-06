@@ -8,8 +8,8 @@ Rules for anyone (human or agent) working in this repo. Distilled from
 - **Never commit a secret or a fabric endpoint.** Keys and URLs are read from the
   environment.
 - **Never copy a canonical prompt into this repo.** Canonical prompts live in
-  the `catalog/` submodule (`dryvist/ai-llm-prompts`). Files under `variants/`
-  are candidates under test, not copies of the source of truth.
+  `jpe-ai-agents/ai-llm-prompts`, checked out into `catalog/`. Files under
+  `variants/` are candidates under test, not copies of the source of truth.
 - **Never let a fork pull request reach cloud secrets.** Cloud jobs are gated to
   same-repo pull requests.
 - **Never weaken a negative tool-call assertion.** A fabricated tool call must
@@ -17,8 +17,8 @@ Rules for anyone (human or agent) working in this repo. Distilled from
 
 ## Always
 
-- **Bump `catalog/` through Renovate**, which is configured for the
-  git-submodules manager. Do not edit prompt files inside the submodule.
+- **Treat `catalog/` as read-only.** Workflows check it out with the shared
+  `checkout-prompts` action. Change prompts in the catalog repository.
 - **Work on a feature branch off `develop`**; open a pull request. Never push to
   the default branch directly. Use conventional-commit messages.
 - **Read every credential and endpoint from the environment.** See
@@ -31,7 +31,7 @@ provided by the flake (nixpkgs), alongside `python3` and `node`.
 
 ```bash
 direnv allow           # dev shell: promptfoo, python, node (no npm)
-git submodule update --init   # fetch the pinned catalog
+git clone https://github.com/jpe-ai-agents/ai-llm-prompts.git catalog
 promptfoo eval -c evals/hermes/promptfooconfig.yaml
 promptfoo view         # the visual pass/fail report in a browser
 ./scripts/report.sh    # or write output/latest.{json,html} + a summary

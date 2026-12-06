@@ -67,8 +67,8 @@ providers:
       apiKeyEnvar: LLM_ROUTER_API_KEY
       temperature: 0
       max_tokens: 1200
-  - id: openai:chat:qwen3.8-max
-    label: qwen3.8-max-SUT
+  - id: openai:chat:default
+    label: Qwen4-35B-A3B-SUT
     config: *qwen-router
 
 defaultTest:
