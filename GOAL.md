@@ -10,9 +10,9 @@ prompt change is better, worse, or neutral before it ships.
 
 ## The one hard rule about prompts
 
-Prompts stay **canonical** in `dryvist/ai-llm-prompts`. This repo consumes them
-through the `catalog/` git submodule, pinned to a release commit and bumped by
-Renovate. **Never copy a canonical prompt into this repo.** A prompt file under
+Prompts stay **canonical** in `jpe-ai-agents/ai-llm-prompts`. This repo consumes
+them through a `catalog/` checkout of the catalog's current major release.
+**Never copy a canonical prompt into this repo.** A prompt file under
 `variants/` is a *candidate under test* — a deliberate fork you want to measure
 against the canonical version — not a second copy of the source of truth.
 
@@ -25,7 +25,7 @@ against the canonical version — not a second copy of the source of truth.
 - **Negative tool-call cases must FAIL a fabricated call.** When no registered
   tool fits, or a required argument is missing, the correct behavior is to ask
   or explain — not to invent a tool call. The assertion enforces that.
-- **`catalog/` is a pinned submodule.** Bump it through Renovate, never by
+- **`catalog/` is a read-only checkout.** Change prompts in the catalog, never by
   editing prompt files in place.
 - **Conventional commits.** Work on a feature branch off `develop`; never edit
   the default branch directly.
@@ -34,7 +34,7 @@ against the canonical version — not a second copy of the source of truth.
 
 | Path | Holds |
 | --- | --- |
-| `catalog/` | Pinned submodule: canonical prompt catalog (read-only here). |
+| `catalog/` | Ignored checkout of the canonical prompt catalog (read-only). |
 | `prompts/` | `load_okf.py`: loads an OKF prompt, strips frontmatter. |
 | `variants/` | Candidate prompts under test (e.g. `hermes/candidate-a.md`). |
 | `providers/` | promptfoo provider configs (`local.yaml`, `cloud.yaml`). |
