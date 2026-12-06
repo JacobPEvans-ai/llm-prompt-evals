@@ -14,8 +14,8 @@ Runner labels (`--filter-providers` accepts a label or a provider id):
 - OpenRouter frontier: `opus-4.8-SUT`, `gemini-3-flash-SUT`,
   `deepseek-flash-SUT`.
 - Org router (OpenAI-compatible): `qwen4-max-preview-SUT`
-  (`openai:chat:qwen4-max-preview`), `qwen3.8-max-SUT`
-  (`openai:chat:qwen3.8-max`).
+  (`openai:chat:qwen4-max-preview`), `Qwen4-35B-A3B-SUT`
+  (`openai:chat:default`).
 
 ## Credentials
 
@@ -42,8 +42,8 @@ promptfoo eval -c evals/demo-logmon/promptfooconfig.hard.yaml \
   --output output/qwen4-max-preview-hard.json
 ```
 
-For `qwen3.8-max`, use `--filter-providers qwen3.8-max-SUT` and the
-`output/qwen3.8-max-*.json` names. Omit `--filter-providers` to run every
+For `Qwen4-35B-A3B`, use `--filter-providers Qwen4-35B-A3B-SUT` and the
+`output/qwen4-35b-a3b-*.json` names. Omit `--filter-providers` to run every
 runner in one pass.
 
 ## Where results land
