@@ -94,3 +94,11 @@ jobs:
           fail-on-threshold: 85
         # LOCAL_FABRIC_BASE_URL and LOCAL_FABRIC_MODEL are read from the runner
         # environment; the llm-rubric grader is the local fabric too.
+
+  queue-watchdog:
+    permissions:
+      actions: write
+      contents: read
+    uses: JacobPEvans/.github/.github/workflows/_queue-watchdog.yml@v1
+    with:
+      queue_timeout_minutes: 10
