@@ -94,3 +94,18 @@ jobs:
           fail-on-threshold: 85
         # LOCAL_FABRIC_BASE_URL and LOCAL_FABRIC_MODEL are read from the runner
         # environment; the llm-rubric grader is the local fabric too.
+
+  # Shared merge gate. Always run on pull requests and pass both prerequisite
+  # results so failures and cancellations fail the shared gate.
+  gate:
+    needs: [router, fabric]
+    if: ${{ always() && github.event_name == 'pull_request' }}
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: write
+    uses: JacobPEvans/.github/.github/workflows/_ci-gate.yml@v1
+    with:
+      profile: docs
+      caller_jobs: ${{ toJSON(needs) }}
+      caller_allowed_skips: router,fabric

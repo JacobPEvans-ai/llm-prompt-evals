@@ -29,7 +29,7 @@
         { config, pkgs, ... }:
         let
           # Single source of truth for the eval runner version. Keep in sync with
-          # `promptfoo-version:` in .github/workflows/eval.yml.
+          # `promptfoo-version:` in .github/workflows/ci-gate.yml.
           #
           # nixpkgs' own `promptfoo` has been frozen at 0.118.14 since 2025-10 on
           # both the stable and unstable channels, so we run it through bun
