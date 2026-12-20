@@ -18,7 +18,8 @@ jobs:
   router:
     if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: review
-    timeout-minutes: 5
+    # A normal run takes about 5 minutes; a cold Node and promptfoo install adds up to 3.
+    timeout-minutes: 10
     permissions:
       contents: read
       pull-requests: write # promptfoo-action posts the results comment
@@ -37,6 +38,12 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
+      - name: Cache promptfoo npm install
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/.npm
+          key: promptfoo-${{ runner.os }}-${{ runner.arch }}-node22-${{ hashFiles('.github/workflows/eval.yml') }}
+          restore-keys: promptfoo-${{ runner.os }}-${{ runner.arch }}-node22-
       - uses: promptfoo/promptfoo-action@f995424d723495ad12bea6d34d30be3070ff0d48 # v1
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
