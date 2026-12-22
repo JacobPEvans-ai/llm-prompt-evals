@@ -119,10 +119,11 @@ instruction-following, grounded Q&A, tool calls). Copy an entry, change the
 ## CI
 
 `.github/workflows/eval.yml` runs the eval on pull requests that change what it
-reads (`evals/`, `datasets/`, `prompts/`, `providers/`, `variants/`), against
-the org router's medium role (local models first; the router decides any
-fallback) and, on demand, against a local model on the self-hosted runner. Fork
-pull requests never receive secrets.
+reads (`evals/`, `datasets/`, `prompts/`, `providers/`, `variants/`) and every
+night on the default branch, against the org router's medium role (local models
+first; the router decides any fallback). A nightly run below the limit is red.
+On demand it runs against a local model on the self-hosted runner. Fork pull
+requests never receive secrets.
 
 The scheduled local benchmark runs the Hermes fabric suite every six hours for
 the medium and small router capabilities, and for large when the router serves
