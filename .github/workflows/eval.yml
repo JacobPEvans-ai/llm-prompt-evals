@@ -18,7 +18,8 @@ jobs:
   router:
     if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: review
-    timeout-minutes: 5
+    # Node and promptfoo install on every run, before about a minute of evals.
+    timeout-minutes: 10
     permissions:
       contents: read
       pull-requests: write # promptfoo-action posts the results comment
