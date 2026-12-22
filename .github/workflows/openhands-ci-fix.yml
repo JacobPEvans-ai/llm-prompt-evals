@@ -18,7 +18,7 @@ jobs:
       id-token: write
       issues: write
       pull-requests: write
-    uses: JacobPEvans/.github-ai/.github/workflows/cc-ci-fix-oidc.yml@v2
+    uses: JacobPEvans/.github-ai/.github/workflows/cc-ci-fix-oidc.yml@v4
     with:
       runner_label: review
       repo_context: This repository compares canonical and candidate AI prompts using Promptfoo with deterministic assertions and model-graded checks.
