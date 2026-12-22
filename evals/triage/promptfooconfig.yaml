@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
-# Runs against the local fabric (providers/local.yaml) with the medium grader.
+# Runs against the local fabric, without tools, with the medium grader.
 description: Synthetic incident and log triage evaluation
 
 prompts:
@@ -13,13 +13,18 @@ prompts:
     Bundle: {{ bundle }}
 
 providers:
-  - file://../../providers/local.yaml
+  - id: "openai:chat:{{ env.LOCAL_FABRIC_MODEL }}"
+    label: local-fabric
+    config:
+      apiBaseUrl: "{{ env.LOCAL_FABRIC_BASE_URL | default('LOCAL_FABRIC_BASE_URL is unset', true) }}"
+      apiKey: "{{ env.LOCAL_FABRIC_API_KEY | default('sk-local-noauth') }}"
+      temperature: 0
+      showThinking: false # score the answer, not the reasoning
 
 tests: file://../../datasets/triage/cases.jsonl
 
 defaultTest:
   options:
-    tool_choice: none # providers/local.yaml registers tools for other suites
     provider:
       id: "openai:chat:medium"
       config:
