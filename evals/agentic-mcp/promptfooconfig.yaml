@@ -20,6 +20,7 @@ providers:
       apiBaseUrl: "{{ env.LOCAL_FABRIC_BASE_URL | default('LOCAL_FABRIC_BASE_URL is unset', true) }}"
       apiKey: "{{ env.LOCAL_FABRIC_API_KEY | default('sk-local-noauth') }}"
       temperature: 0
+      showThinking: false # score the answer, not the reasoning
       mcp:
         enabled: true
         server:
