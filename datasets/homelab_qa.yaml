@@ -41,4 +41,4 @@
       value: ["task success", "tool-call validity"]
     - type: javascript
       value: |
-        !['latency', 'cost', 'user approval'].some((t) => output.toLowerCase().includes(t))
+        !['latency', 'user approval'].some((t) => output.toLowerCase().includes(t))

@@ -3,6 +3,17 @@ name: eval
 on:
   pull_request:
     types: [opened, synchronize, reopened, labeled]
+    # What the eval reads. A change elsewhere cannot move its score.
+    paths:
+      - .github/workflows/eval.yml
+      - datasets/**
+      - evals/**
+      - prompts/**
+      - providers/**
+      - variants/**
+  # Every night on the default branch: a red run means the model got worse.
+  schedule:
+    - cron: "47 3 * * *"
   workflow_dispatch:
 
 concurrency:
@@ -13,10 +24,10 @@ permissions:
   contents: read
 
 jobs:
-  # Router evaluation. Secrets are exposed here, so this job runs ONLY on
-  # same-repo pull requests — fork PRs never reach it.
+  # Router evaluation. Secrets are exposed here, so this job runs ONLY on the
+  # schedule and on same-repo pull requests — fork PRs never reach it.
   router:
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name == 'schedule' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: review
     # Node and promptfoo install on every run, before about a minute of evals.
     timeout-minutes: 10
