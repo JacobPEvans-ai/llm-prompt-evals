@@ -3,6 +3,14 @@ name: eval
 on:
   pull_request:
     types: [opened, synchronize, reopened, labeled]
+    # What the eval reads. A change elsewhere cannot move its score.
+    paths:
+      - .github/workflows/eval.yml
+      - datasets/**
+      - evals/**
+      - prompts/**
+      - providers/**
+      - variants/**
   workflow_dispatch:
 
 concurrency:
