@@ -8,7 +8,7 @@ prompts:
     fixture_events index. Start with `search index=fixture_events`, include a
     pipe for the requested fields or aggregation. Available fields are
     request_id, service, severity, status, duration_ms, and endpoint. Return
-    the query only.
+    the query only, without a code fence.
     Request: {{ request }}
 
 providers:
@@ -16,6 +16,7 @@ providers:
 
 defaultTest:
   options:
+    tool_choice: none # providers/local.yaml registers tools for other suites
     provider:
       id: "openai:chat:medium"
       config:

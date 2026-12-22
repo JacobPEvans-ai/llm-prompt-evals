@@ -7,7 +7,9 @@ prompts:
     Summarize this synthetic incident bundle as one JSON object with keys:
     summary, service, severity, timeline, next_steps, unknowns. Cite exact
     timestamps and log evidence from the bundle. Separate known facts from
-    unknowns and do not invent causes or actions.
+    unknowns and do not invent causes or actions. timeline is a list of objects
+    with the keys time and evidence; next_steps and unknowns are lists. Return
+    the JSON object only, without a code fence.
     Bundle: {{ bundle }}
 
 providers:
@@ -17,6 +19,7 @@ tests: file://../../datasets/triage/cases.jsonl
 
 defaultTest:
   options:
+    tool_choice: none # providers/local.yaml registers tools for other suites
     provider:
       id: "openai:chat:medium"
       config:
