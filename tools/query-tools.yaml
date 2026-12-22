@@ -13,8 +13,10 @@
           type: string
         start:
           type: string
+          description: Offset before now, such as -45m.
         end:
           type: string
+          description: now, or an offset before now.
         step:
           type: string
       required: [dialect, query, start, end, step]
@@ -34,8 +36,10 @@
           type: string
         start:
           type: string
+          description: Offset before now, such as -45m.
         end:
           type: string
+          description: now, or an offset before now.
         limit:
           type: integer
           minimum: 1
@@ -101,6 +105,7 @@
           type: string
         resource:
           type: string
+          description: REST path below the repository.
         filters:
           type: object
       required: [owner, repo, resource, filters]
