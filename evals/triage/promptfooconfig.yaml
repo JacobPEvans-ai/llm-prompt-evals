@@ -20,6 +20,7 @@ providers:
       apiKey: "{{ env.LOCAL_FABRIC_API_KEY | default('sk-local-noauth') }}"
       temperature: 0
       showThinking: false # score the answer, not the reasoning
+      max_tokens: 4096 # an answer with its reasoning fits
 
 tests: file://../../datasets/triage/cases.jsonl
 
