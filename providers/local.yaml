@@ -23,7 +23,6 @@
             properties:
               location:
                 type: string
-                description: "City name, e.g. 'Portland'"
             required: [location]
             additionalProperties: false
       - type: function
