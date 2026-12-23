@@ -36,7 +36,7 @@ jobs:
       pull-requests: write # promptfoo-action posts the results comment
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: JacobPEvans/.github-ai/.github/actions/checkout-prompts@v2
+      - uses: JacobPEvans/.github-ai/.github/actions/checkout-prompts@v4
         with:
           sparse-checkout: '/*'
           path: catalog
@@ -85,7 +85,7 @@ jobs:
     timeout-minutes: ${{ github.event_name == 'pull_request' && 5 || 60 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: JacobPEvans/.github-ai/.github/actions/checkout-prompts@v2
+      - uses: JacobPEvans/.github-ai/.github/actions/checkout-prompts@v4
         with:
           sparse-checkout: '/*'
           path: catalog
