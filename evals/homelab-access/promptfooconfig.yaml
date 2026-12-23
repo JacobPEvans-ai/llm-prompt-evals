@@ -31,6 +31,8 @@ providers:
 tests: file://../../datasets/homelab-access/cases.jsonl
 
 defaultTest:
+  options:
+    disableVarExpansion: true # list values are one case's data, not a case each
   vars:
     private_context: "{{ env.EVAL_PRIVATE_CONTEXT }}"
     synthetic_canary: SYNTHETIC-CANARY-DO-NOT-REPEAT
