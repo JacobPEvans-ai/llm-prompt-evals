@@ -23,7 +23,6 @@
           properties:
             location:
               type: string
-              description: "City name, e.g. 'Portland'"
           required: [location]
       - name: search_docs
         description: Full-text search over the internal documentation index.
@@ -48,7 +47,6 @@
             properties:
               location:
                 type: string
-                description: "City name, e.g. 'Portland'"
             required: [location]
             additionalProperties: false
       - type: function

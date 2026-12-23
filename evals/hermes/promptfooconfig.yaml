@@ -21,6 +21,11 @@ providers:
 
 defaultTest:
   options:
+    # The Hermes agents run with thinking on; the router's default for CI keys is off.
+    passthrough:
+      extra_body:
+        chat_template_kwargs:
+          enable_thinking: true
     # llm-rubric grader: the router's medium role, as in the fabric config. Fails
     # closed when LLM_ROUTER_BASE_URL is unset.
     provider:
