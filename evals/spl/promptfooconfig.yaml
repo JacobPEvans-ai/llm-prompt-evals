@@ -23,6 +23,7 @@ providers:
 
 defaultTest:
   options:
+    disableVarExpansion: true # list values are one case's data, not a case each
     provider:
       id: "openai:chat:medium"
       config:
