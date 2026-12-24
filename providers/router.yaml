@@ -7,6 +7,7 @@
     apiBaseUrl: "{{ env.LLM_ROUTER_BASE_URL | default('http://llm-router-unset.invalid/v1', true) }}"
     apiKeyEnvar: LLM_ROUTER_API_KEY
     temperature: 0
+    showThinking: false # score the answer, not the reasoning
     tools:
       - type: function
         function:
@@ -17,7 +18,6 @@
             properties:
               location:
                 type: string
-                description: "City name, e.g. 'Portland'"
             required: [location]
             additionalProperties: false
       - type: function

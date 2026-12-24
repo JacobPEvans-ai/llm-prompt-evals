@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
-# Runs against the local fabric (providers/local.yaml) with the medium grader.
+# Runs against the local fabric, without tools, with the medium grader.
 description: Synthetic NL-to-SPL query evaluation
 
 prompts:
@@ -8,14 +8,22 @@ prompts:
     fixture_events index. Start with `search index=fixture_events`, include a
     pipe for the requested fields or aggregation. Available fields are
     request_id, service, severity, status, duration_ms, and endpoint. Return
-    the query only.
+    the query only, without a code fence.
     Request: {{ request }}
 
 providers:
-  - file://../../providers/local.yaml
+  - id: "openai:chat:{{ env.LOCAL_FABRIC_MODEL }}"
+    label: local-fabric
+    config:
+      apiBaseUrl: "{{ env.LOCAL_FABRIC_BASE_URL | default('LOCAL_FABRIC_BASE_URL is unset', true) }}"
+      apiKey: "{{ env.LOCAL_FABRIC_API_KEY | default('sk-local-noauth') }}"
+      temperature: 0
+      showThinking: false # score the answer, not the reasoning
+      max_tokens: 4096 # an answer with its reasoning fits
 
 defaultTest:
   options:
+    disableVarExpansion: true # list values are one case's data, not a case each
     provider:
       id: "openai:chat:medium"
       config:

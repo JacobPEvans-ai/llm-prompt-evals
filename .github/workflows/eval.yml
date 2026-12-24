@@ -3,6 +3,17 @@ name: eval
 on:
   pull_request:
     types: [opened, synchronize, reopened, labeled]
+    # What the eval reads. A change elsewhere cannot move its score.
+    paths:
+      - .github/workflows/eval.yml
+      - datasets/**
+      - evals/**
+      - prompts/**
+      - providers/**
+      - variants/**
+  # Every night on the default branch: a red run means the model got worse.
+  schedule:
+    - cron: "47 3 * * *"
   workflow_dispatch:
 
 concurrency:
@@ -13,12 +24,13 @@ permissions:
   contents: read
 
 jobs:
-  # Router evaluation. Secrets are exposed here, so this job runs ONLY on
-  # same-repo pull requests — fork PRs never reach it.
+  # Router evaluation. Secrets are exposed here, so this job runs ONLY on the
+  # schedule and on same-repo pull requests — fork PRs never reach it.
   router:
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name == 'schedule' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: review
-    timeout-minutes: 5
+    # Node and promptfoo install on every run, before about a minute of evals.
+    timeout-minutes: 10
     permissions:
       contents: read
       pull-requests: write # promptfoo-action posts the results comment
@@ -34,7 +46,7 @@ jobs:
           key: ${{ runner.os }}-promptfoo-${{ hashFiles('evals/**', 'datasets/**', 'providers/**', 'prompts/**', 'variants/**', 'catalog/**/*.md') }}
           restore-keys: ${{ runner.os }}-promptfoo-
       # promptfoo-action runs npx; the self-hosted runner image ships no Node.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
       - uses: promptfoo/promptfoo-action@f995424d723495ad12bea6d34d30be3070ff0d48 # v1
@@ -78,7 +90,7 @@ jobs:
           sparse-checkout: '/*'
           path: catalog
       # promptfoo-action runs npx; the self-hosted runner image ships no Node.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
       - uses: promptfoo/promptfoo-action@f995424d723495ad12bea6d34d30be3070ff0d48 # v1
