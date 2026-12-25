@@ -125,11 +125,12 @@ first; the router decides any fallback). A nightly run below the limit is red.
 On demand it runs against a local model on the self-hosted runner. Fork pull
 requests never receive secrets.
 
-The scheduled local benchmark runs the Hermes fabric suite every six hours for
-the medium and small router capabilities, and for large when the router serves
-it. Each run uploads a JSON artifact named for its suite, capability, and run
-date, and adds a pass-rate table to the workflow summary. Triage, SPL, agentic,
-and tool-queries are not yet part of the local benchmark.
+The scheduled local benchmark runs the Hermes fabric, triage, SPL, agentic,
+tool-queries, and agentic MCP suites every six hours for the medium and small
+router capabilities, and for large when the router serves it. Each run uploads
+the results as JSON and adds a pass-rate table to the workflow summary. The
+suites are regression tests: a run is red when a suite falls below its own limit
+in the workflow.
 
 ## Contributing
 
