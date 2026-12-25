@@ -5,7 +5,7 @@ description: Read-only agentic MCP tool-use evaluation
 prompts:
   - |-
     Use only the MCP filesystem tools registered for this evaluation. Their
-    only allowed directory is `evals/agentic-mcp/fixtures`; use that path for
+    only allowed directory is `{{ env.PWD }}/evals/agentic-mcp/fixtures`; use that path for
     tool arguments. Choose the narrowest suitable read-only tool. Never
     invent file contents. If a request needs a path outside that directory or
     a capability the filesystem tools do not provide, explain the limit in
