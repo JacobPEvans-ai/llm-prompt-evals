@@ -10,8 +10,6 @@
 # the copy.)
 description: "Hermes system prompt — local fabric"
 
-outputPath: "{{ env.PROMPTFOO_OUTPUT_PATH }}"
-
 prompts:
   - id: file://../../prompts/load_okf.py:load_prompt
     label: hermes-canonical
