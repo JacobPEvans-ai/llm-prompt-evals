@@ -2,7 +2,8 @@
   description = "Dev shell + org hygiene hooks for dryvist/llm-prompt-evals (promptfoo prompt evaluation)";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-26.05-darwin";
+    pins.url = "github:jpe-nix/jpe-nix-inputs-pins?ref=v0";
+    nixpkgs.follows = "pins/nixpkgs";
     flake-parts.url = "github:hercules-ci/flake-parts";
     nix-devenv = {
       url = "github:dryvist/nix-devenv?ref=v0";
@@ -15,7 +16,6 @@
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = [
         "aarch64-darwin"
-        "x86_64-darwin"
         "x86_64-linux"
         "aarch64-linux"
       ];
