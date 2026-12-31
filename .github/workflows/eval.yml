@@ -53,7 +53,7 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           # The default config runs the router's medium role (local models first),
-          # graded by the same role. See providers/router.yaml.
+          # graded by its large role. See providers/router.yaml.
           config: evals/hermes/promptfooconfig.yaml
           cache-path: .promptfoo-cache
           # Keep in sync with `promptfooVersion` in flake.nix, so local and CI match.
