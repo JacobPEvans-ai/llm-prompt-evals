@@ -1,5 +1,30 @@
 # Changelog
 
+## [0.9.0](https://github.com/JacobPEvans-ai/llm-prompt-evals/compare/v0.8.0...v0.9.0) (2026-12-30)
+
+
+### Features
+
+* **agent:** qwen-code-local run j-6d9579d8a0aa6205 ([a562496](https://github.com/JacobPEvans-ai/llm-prompt-evals/commit/a56249630e7e952002d90f46c7cd07b7beffc612))
+* **evals:** add org-router Qwen runners to the demo-logmon suite ([#194](https://github.com/JacobPEvans-ai/llm-prompt-evals/issues/194)) ([540194e](https://github.com/JacobPEvans-ai/llm-prompt-evals/commit/540194e2d2b0b2307d23b294c049aad2b280fefd))
+* **nix:** take the release from the shared pins ([#244](https://github.com/JacobPEvans-ai/llm-prompt-evals/issues/244)) ([b666eaa](https://github.com/JacobPEvans-ai/llm-prompt-evals/commit/b666eaa9f9cc0758318e30fe0f68f9458563993b))
+
+
+### Bug Fixes
+
+* **ci:** cancel superseded eval runs and add job timeouts ([#193](https://github.com/JacobPEvans-ai/llm-prompt-evals/issues/193)) ([13ba416](https://github.com/JacobPEvans-ai/llm-prompt-evals/commit/13ba416046c0323331bf4ebf85ceb243283cbce3))
+* **ci:** pass the model router key to the repair workflows ([#236](https://github.com/JacobPEvans-ai/llm-prompt-evals/issues/236)) ([8204119](https://github.com/JacobPEvans-ai/llm-prompt-evals/commit/8204119be15a1204d84899932933f5852f063ed4))
+* **ci:** run the self-hosted jobs on the review runner pool ([#206](https://github.com/JacobPEvans-ai/llm-prompt-evals/issues/206)) ([3d35a6a](https://github.com/JacobPEvans-ai/llm-prompt-evals/commit/3d35a6a7845dd3fd99c64a7efd65f2551f7eb7de))
+* **eval:** run the pull request eval on the router's local medium role ([#198](https://github.com/JacobPEvans-ai/llm-prompt-evals/issues/198)) ([a933d49](https://github.com/JacobPEvans-ai/llm-prompt-evals/commit/a933d497899e4b351bb718550cc06183c7c1e6e0))
+* **evals:** disable var expansion in the spl, agentic-mcp, and homelab-access configs ([#237](https://github.com/JacobPEvans-ai/llm-prompt-evals/issues/237)) ([a562496](https://github.com/JacobPEvans-ai/llm-prompt-evals/commit/a56249630e7e952002d90f46c7cd07b7beffc612))
+* **evals:** keep the results of the scheduled local benchmark ([#242](https://github.com/JacobPEvans-ai/llm-prompt-evals/issues/242)) ([0b01b5d](https://github.com/JacobPEvans-ai/llm-prompt-evals/commit/0b01b5dcf8a250218ab6064af55f0217c30f4b42))
+* **evals:** point demo-logmon at the default alias ([#224](https://github.com/JacobPEvans-ai/llm-prompt-evals/issues/224)) ([2089507](https://github.com/JacobPEvans-ai/llm-prompt-evals/commit/2089507120612b623b5a09ca6cbdf940c526cc3e))
+* **evals:** run the hermes suite in the agents' own mode ([#238](https://github.com/JacobPEvans-ai/llm-prompt-evals/issues/238)) ([44eb2f4](https://github.com/JacobPEvans-ai/llm-prompt-evals/commit/44eb2f4b1703d3190d39cef18cda7c0afc2388f0))
+* **evals:** score the final answer in the promptfoo suites ([#232](https://github.com/JacobPEvans-ai/llm-prompt-evals/issues/232)) ([964d759](https://github.com/JacobPEvans-ai/llm-prompt-evals/commit/964d7595fc91e079cc9a3cfee787f3fcb3a8d7a7))
+* follow the prompt catalog's major version tag ([72a1a52](https://github.com/JacobPEvans-ai/llm-prompt-evals/commit/72a1a527b3d58cbf961badb60022a36e81b4e92d))
+* read the prompt catalog through the shared checkout action ([#223](https://github.com/JacobPEvans-ai/llm-prompt-evals/issues/223)) ([72a1a52](https://github.com/JacobPEvans-ai/llm-prompt-evals/commit/72a1a527b3d58cbf961badb60022a36e81b4e92d))
+* replace private names with role words ([#189](https://github.com/JacobPEvans-ai/llm-prompt-evals/issues/189)) ([a7d7cf6](https://github.com/JacobPEvans-ai/llm-prompt-evals/commit/a7d7cf69c91edd7352c2cc1cc2d8e5b17e08a448))
+
 ## [0.8.0](https://github.com/JacobPEvans-ai/llm-prompt-evals/compare/v0.7.0...v0.8.0) (2026-12-28)
 
 
