@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
-# Runs against the local fabric (providers/local.yaml) with the medium grader.
+# Runs against the local fabric (providers/local.yaml) graded by another model.
 description: Read-only agentic MCP tool-use evaluation
 
 prompts:

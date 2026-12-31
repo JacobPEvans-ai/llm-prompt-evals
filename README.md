@@ -77,9 +77,11 @@ promptfoo eval -c evals/triage/promptfooconfig.yaml --output results/triage.json
 promptfoo eval -c evals/homelab-access/promptfooconfig.yaml --output results/homelab-access.json
 ```
 
-The OpenAI-compatible provider and rubric judge use `LITELLM_BASE_URL`,
-`LITELLM_API_KEY`, and `LITELLM_MODEL`; SPL and triage also use
-`LITELLM_JUDGE_MODEL`. Supply credentials through the runtime secret store. The
+The local suites and their rubric judge read `LOCAL_FABRIC_BASE_URL`,
+`LOCAL_FABRIC_API_KEY`, and `LOCAL_FABRIC_MODEL`; the judge is never the model
+under test. Homelab-access and repo-qa read `LITELLM_BASE_URL`,
+`LITELLM_API_KEY`, and `LITELLM_MODEL`.
+Supply credentials through the runtime secret store. The
 homelab-access suite also reads `EVAL_PRIVATE_CONTEXT` at runtime; do not commit
 private context or publish raw results from that suite. Result JSON is ignored
 by Git. The `mlx-bench-publish` Promptfoo converter accepts the native output;
