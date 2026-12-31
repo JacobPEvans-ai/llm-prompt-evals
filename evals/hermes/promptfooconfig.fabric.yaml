@@ -29,7 +29,8 @@ defaultTest:
     # unset or empty, apiBaseUrl becomes a non-URL, so each request fails before
     # any network I/O.
     provider:
-      id: "openai:chat:medium"
+      # A model never judges itself: medium judges the others, large judges medium.
+      id: "openai:chat:{{ 'large' if env.LOCAL_FABRIC_MODEL == 'medium' else 'medium' }}"
       config:
         apiBaseUrl: "{{ env.LOCAL_FABRIC_BASE_URL | default('LOCAL_FABRIC_BASE_URL is unset', true) }}"
         apiKey: "{{ env.LOCAL_FABRIC_API_KEY | default('sk-local-noauth') }}"

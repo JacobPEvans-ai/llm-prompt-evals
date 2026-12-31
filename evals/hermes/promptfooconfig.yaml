@@ -26,10 +26,10 @@ defaultTest:
       extra_body:
         chat_template_kwargs:
           enable_thinking: true
-    # llm-rubric grader: the router's medium role, as in the fabric config. Fails
-    # closed when LLM_ROUTER_BASE_URL is unset.
+    # llm-rubric grader: the router's large role, because the model under test is medium.
+    # Fails closed when LLM_ROUTER_BASE_URL is unset.
     provider:
-      id: openai:chat:medium
+      id: openai:chat:large
       config:
         apiBaseUrl: "{{ env.LLM_ROUTER_BASE_URL | default('http://llm-router-unset.invalid/v1', true) }}"
         apiKeyEnvar: LLM_ROUTER_API_KEY
